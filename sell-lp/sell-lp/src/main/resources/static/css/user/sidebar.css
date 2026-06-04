@@ -19,30 +19,43 @@
    SIDEBAR MOBILE
 ========================= */
 
-@media (max-width:992px){
+/* =========================
+   SIDEBAR MOBILE (ĐÃ SỬA LỖI)
+========================= */
 
-    #sidebar{
+/* ==========================================================================
+   SIDEBAR MOBILE (SỬA LỖI MÀU CHỮ BỊ BIẾN MẤT)
+   ========================================================================== */
 
-        position: fixed;
+@media (max-width: 992px) {
 
-        top: 0;
-        left: -260px;
+    #sidebar {
+        display: block !important;
+        position: fixed !important;
 
-        width: 250px;
-        height: 100vh;
+        /* 👑 SỬA TẠI ĐÂY: Đẩy mức top xuống 140px để nằm gọn gàng ngay dưới mép thanh đỏ */
+        top: 167px !important;
 
-        background: white;
+        /* Tính toán lại chiều cao bằng toàn màn hình trừ đi phần header bị chiếm chỗ */
+        height: calc(100vh - 140px) !important;
 
-        z-index: 2000;
+        left: -260px !important; /* Trạng thái ẩn ẩn về bên trái */
+        transform: translateX(0) !important;
 
-        overflow-y: auto;
+        width: 250px !important;
+        background: white !important;
 
-        transition: 0.3s ease;
+        /* z-index chỉ nên để tầm 999 hoặc 1001 để luôn nằm dưới Header nhưng trên nội dung trang */
+        z-index: 1001 !important;
 
-        padding: 20px;
+        overflow-y: auto !important;
+        padding: 20px !important;
+        border-right: 1px solid #ddd !important;
+        transition: left 0.3s ease-in-out !important;
     }
 
-    #sidebar.active{
-        left:0;
+    /* Khi kích hoạt qua JS, dịch chuyển lề left về 0 để hiện ra */
+    #sidebar.active {
+        left: 0 !important;
     }
 }

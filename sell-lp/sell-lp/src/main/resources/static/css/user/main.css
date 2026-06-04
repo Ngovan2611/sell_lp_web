@@ -335,6 +335,33 @@
     grid-row: 1;
 }
 
+
+/* ==========================================================================
+   CẤU HÌNH HIỆU ỨNG CUỘN ĐẾN ĐÂU HIỆN ĐẾN ĐÓ (SCROLL ANIMATION)
+   ========================================================================== */
+
+/* 1. Trạng thái ẩn ẩn ban đầu của các phần tử */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px); /* Đẩy nhẹ xuống dưới */
+    transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1),
+    transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+    will-change: opacity, transform; /* Tối ưu hóa GPU tăng tốc phần cứng */
+}
+
+/* 2. Trạng thái xuất hiện hoàn toàn khi cuộn đến */
+.scroll-reveal.show {
+    opacity: 1;
+    transform: translateY(0); /* Trở về vị trí gốc */
+    transition-delay: 0.3s;
+}
+
+/* 3. Hiệu ứng hiển thị tuần tự (Staggered Delay) cho các hộp sản phẩm */
+.products .product {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important; /* Hủy bỏ animation CSS cũ để dùng chung hệ thống mượt hơn */
+}
 /* --- Responsive cho màn hình điện thoại/máy tính bảng nhỏ --- */
 @media (max-width: 768px) {
     .news-row, .news-row.reverse {
@@ -352,5 +379,61 @@
     .news-image {
         height: 180px;
         order: -1; /* Luôn đẩy ảnh lên trên chữ khi xem bằng điện thoại */
+    }
+}
+/* ==========================================================================
+   CẤU HÌNH RESPONSIVE MOBILE - SỬA LỖI MẤT BANNER
+   ========================================================================== */
+
+@media (max-width: 992px) {
+    /* 1. Ép phần tử cha xếp theo chiều dọc chuẩn */
+    .hero {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 15px !important;
+        margin: 10px !important;
+    }
+
+    /* 2. CHÍNH SỬA TẠI ĐÂY: Khôi phục lại kích thước hiển thị cho Banner */
+    .banner {
+        display: block !important;
+        width: 100% !important;     /* Ép banner rộng hết màn hình mobile */
+        height: 200px !important;    /* Hạ chiều cao xuống (Ví dụ: 180px - 200px) để vừa vặn màn hình điện thoại */
+        flex: none !important;       /* Hủy bỏ thuộc tính flex: 1 của desktop */
+        margin-bottom: 15px;
+    }
+
+    /* Đảm bảo các slide ảnh bên trong banner co giãn phủ kín khung hình mới */
+    .banner-slider,
+    .banner-slide {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important; /* Cắt cúp ảnh thông minh không bị méo */
+    }
+
+    /* 3. Giữ nguyên cấu hình #sidebar trượt Mobile độc lập của bạn */
+    #sidebar {
+        display: block !important;
+        position: fixed !important;
+        top: 167px !important;
+        height: calc(100vh - 140px) !important;
+        left: -260px !important;
+        transform: translateX(0) !important;
+        width: 250px !important;
+        background: white !important;
+        z-index: 9999 !important; /* Đẩy lên cao nhất để không bị các khối khác đè */
+        overflow-y: auto !important;
+        padding: 20px !important;
+        border-right: 1px solid #ddd !important;
+        transition: left 0.3s ease-in-out !important;
+    }
+
+    #sidebar.active {
+        left: 0 !important;
+    }
+
+    /* Hủy bỏ hiệu ứng dịch chuyển ngang nếu nó làm vỡ khung hình Mobile */
+    .main-header, .sidebar, .product {
+        animation-name: fadeIn; /* Thay thế slideInLeft/Right bằng fadeIn thuần túy cho nhẹ máy */
     }
 }

@@ -58,7 +58,7 @@
         </aside>
     </div>
 
-    <section class="container">
+    <section class="container scroll-reveal">
 
         <h2 style="margin-bottom:20px;">Sản phẩm Laptop thịnh hành</h2>
         <div class="products-wrapper">
@@ -96,7 +96,7 @@
 
 
     </section>
-    <section class="container">
+    <section class="container scroll-reveal">
 
         <h2 style="margin-bottom:20px;">Sản phẩm PC thịnh hành</h2>
 
@@ -132,7 +132,7 @@
     </h2>
 
     <div th:each="n, iterStat : ${newsList}"
-         th:class="${iterStat.index % 2 == 1} ? 'news-row reverse' : 'news-row'">
+         th:class="${iterStat.index % 2 == 1} ? 'news-row reverse scroll-reveal' : 'news-row scroll-reveal'">
 
         <div class="news-text">
             <h3 th:text="${n.title}">Tiêu đề bài viết</h3>
