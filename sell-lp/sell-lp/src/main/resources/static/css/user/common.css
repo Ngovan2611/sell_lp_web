@@ -869,59 +869,63 @@ body {
     text-decoration: none;
 }
 
-@media (max-width: 992px){
+/* ==========================================================================
+   CẤU HÌNH RESPONSIVE & SỬA LỖI SIDEBAR MOBILE
+   ========================================================================== */
 
-    .hero{
+@media (max-width: 992px) {
+    /* 1. Reset lại Hero layout trên mobile */
+    .hero {
+        display: flex;
+        flex-direction: column;
+        margin: 10px;
+    }
+
+
+
+    /* Giữ nguyên cấu hình menu và tin tức cũ của bạn */
+    .menu {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .news-row {
         grid-template-columns: 1fr;
     }
+}
 
-    .sidebar{
-        display:none;
+@media (max-width: 768px) {
+    .main-header {
+        padding: 12px;
     }
 
-    .menu{
-        width:100%;
-        justify-content:center;
+    .logo {
+        width: 100%;
+        text-align: center;
     }
 
-    .news-row{
-        grid-template-columns:1fr;
+    .search {
+        width: 100%;
+        order: 3;
+    }
+
+    /* Chuyển danh sách sản phẩm thành 2 cột trên mobile vừa vặn */
+    .products {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    .notif-popup {
+        right: -80px;
     }
 }
 
-@media (max-width:768px){
-
-    .main-header{
-        padding:12px;
+@media (max-width: 480px) {
+    .products {
+        grid-template-columns: 1fr !important;
     }
 
-    .logo{
-        width:100%;
-        text-align:center;
-    }
-
-    .search{
-        width:100%;
-        order:3;
-    }
-
-    .products{
-        grid-template-columns:1fr 1fr;
-    }
-
-    .notif-popup{
-        right:-80px;
-    }
-}
-
-@media (max-width:480px){
-
-    .products{
-        grid-template-columns:1fr;
-    }
-
-    .notif-popup{
-        width:95vw;
-        right:-120px;
+    .notif-popup {
+        width: 95vw;
+        right: -120px;
     }
 }

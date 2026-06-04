@@ -209,6 +209,31 @@
        CLICK PRODUCT CARD
     ========================================= */
 
+    const revealElements = document.querySelectorAll(".scroll-reveal");
+
+    if (revealElements.length > 0) {
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Thêm class kích hoạt hiệu ứng xuất hiện
+                    entry.target.classList.add("show");
+
+                    // Sau khi đã hiện hình thì dừng theo dõi phần tử đó để tối ưu bộ nhớ
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            root: null,          /* Lấy toàn bộ khung nhìn viewport trình duyệt */
+            threshold: 0.12,     /* Phần tử ló diện 12% diện tích là kích hoạt ngay */
+            rootMargin: "0px 0px -40px 0px" /* Kích hoạt sớm hơn một chút trước khi chạm hẳn mép nhìn */
+        });
+
+        revealElements.forEach(element => {
+            revealObserver.observe(element);
+        });
+
+    }
     document.querySelectorAll(".product").forEach(card => {
 
         card.addEventListener("click", (e) => {
